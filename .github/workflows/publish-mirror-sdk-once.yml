@@ -1,0 +1,36 @@
+name: Publish Mirror SDK once
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Mirror SDK
+        uses: actions/checkout@v4
+        with:
+          repository: LicenseChain/LicenseChain-Mirror-SDK
+          ref: main
+          path: mirror
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.1"
+          registry-url: https://registry.npmjs.org
+          scope: "@licensechain"
+
+      - name: Install, test, publish
+        working-directory: mirror
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm test
+          npm publish --access public
