@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-30
+
+- Added `activate` and `deactivate` helpers for `POST /v1/licenses/activate` and `POST /v1/licenses/deactivate`.
 - Upgraded ESLint / typescript-eslint toolchain and pinned transitive security floors (`picomatch`, `flatted`, `brace-expansion`, `js-yaml`, `minimatch`).
 - Removed unused npm `crypto` package dependency (Node built-in crypto only).
 
